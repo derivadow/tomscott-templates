@@ -7,20 +7,34 @@
     {{#entry}}
 	<div class="entry" id="main-content" role="main" tabindex="-1">
 	
-	      {{#tags.length}}
+	      {{#page}}
+		{{#tags.length}}
 		<div class="post-tags post-tags-header" aria-label="Post tags">{{#tags}}
 	        <a class="section-label post-tag" href="/tagged/{{slug}}">{{name}}</a>
 	        {{/tags}}</div>
-	      {{/tags.length}}
+		{{/tags.length}}
+	      {{/page}}
+	      {{^page}}
+		<div class="post-header-meta">
+		  {{#tags.length}}
+		  <div class="post-tags post-tags-header" aria-label="Post tags">{{#tags}}
+		    <a class="section-label post-tag" href="/tagged/{{slug}}">{{name}}</a>
+		  {{/tags}}</div>
+		  {{/tags.length}}
+		  {{#dateStamp}}
+		  <time class="post-date" datetime="{{#formatDate}}YYYY-MM-DD{{/formatDate}}">{{#formatDate}}D MMMM YYYY{{/formatDate}}</time>
+		  {{/dateStamp}}
+		</div>
+	      {{/page}}
 	
 	      {{{html}}}
 	      {{> entry-opening-script.html}}
 	
-	      {{#date}}
+	      {{#page}}{{#date}}
 		  <footer class="post-meta">
 			<p class="post-date">{{date}}</p>
 		  </footer>
-		  {{/date}}
+		  {{/date}}{{/page}}
 	
 	      {{> pluginHTML}}
 		

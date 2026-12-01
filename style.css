@@ -593,6 +593,28 @@ main>p a:hover {
 	margin: 0 0 0.75rem;
 }
 
+.entry .post-header-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.4rem 0.75rem;
+	margin: 0 0 0.75rem;
+}
+
+.entry .post-header-meta:empty {
+	display: none;
+}
+
+.entry .post-header-meta .post-tags-header {
+	margin: 0;
+}
+
+.entry .post-header-meta .post-date {
+	white-space: nowrap;
+}
+
+.entry .post-header-meta:has(.post-tags-header)+h1,
+.entry .post-header-meta:has(.post-tags-header)+article h1,
 .entry .post-tags-header+h1,
 .entry .post-tags-header+article h1 {
 	margin-top: 0;
