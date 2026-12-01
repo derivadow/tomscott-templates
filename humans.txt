@@ -4,11 +4,10 @@ Tom Scott
 London, United Kingdom
 
 Chief Digital Officer at PLOS.
-Writer, technologist, product leader.
+Product strategist & technologist.
 
-This site is a place to think in public about
-technology, organisations, culture, publishing,
-memory, and the web.
+This site is a place to think in public 
+about culture, design, and technology.
 
 
 /* SITE */
