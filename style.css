@@ -609,8 +609,41 @@ main>p a:hover {
 	margin: 0;
 }
 
+.entry .post-header-meta .post-tag,
+.entry .post-header-meta .post-date {
+	font-family: var(--mono-font);
+	font-size: 0.78rem;
+	font-weight: 400;
+	line-height: 1.35;
+	letter-spacing: 0.02em;
+}
+
+.entry .post-header-meta .post-tag {
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--accent-dark-colour);
+}
+
+.entry .post-header-meta .post-tag:hover,
+.entry .post-header-meta .post-tag:focus-visible {
+	background: none;
+	color: var(--accent-colour);
+	text-decoration: underline;
+}
+
 .entry .post-header-meta .post-date {
 	white-space: nowrap;
+}
+
+/* Keep the decorative separator with the date when the line wraps. */
+.entry .post-header-meta .post-tags-header + .post-date::before {
+	content: "";
+	display: inline-block;
+	height: 0.85em;
+	margin-inline-end: 0.75rem;
+	border-inline-start: 1px solid var(--pale-text-colour);
+	vertical-align: -0.08em;
 }
 
 .entry .post-header-meta:has(.post-tags-header)+h1,
