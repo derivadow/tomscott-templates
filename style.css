@@ -350,6 +350,40 @@ a.menu:hover {
 	margin-bottom: 0;
 }
 
+/* Warning callouts use the site's quiet editorial note treatment. */
+.entry .callout[data-callout="warning"] {
+	--callout-color: 167, 71, 27;
+	margin: 1.75em 0;
+	padding: 0.25em 0 0.25em 0.9em;
+	border: 0;
+	border-inline-start: 1.5px solid rgba(227, 106, 41, 0.35);
+	border-radius: 0;
+	background: transparent;
+	color: var(--muted-text-colour);
+}
+
+.entry > blockquote.callout[data-callout="warning"]::before {
+	content: none;
+}
+
+.entry .callout[data-callout="warning"] .callout-title {
+	margin-bottom: 0.35rem;
+	font-family: var(--mono-font);
+	font-size: 0.85rem;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--accent-colour);
+}
+
+.entry .callout[data-callout="warning"] .callout-icon {
+	display: none;
+}
+
+.entry .callout[data-callout="warning"] .callout-content > :last-child {
+	margin-bottom: 0;
+}
+
 /* Authored archive connections stay in the reading column at every width. */
 .entry .archive-connection {
 	margin-block: 2.5rem;
@@ -1408,6 +1442,16 @@ iframe {
 
 .entry>iframe {
 	margin: 1.25em 0 !important;
+}
+
+/* Keep YouTube's player proportional as the reading column resizes. */
+.entry iframe[src*="youtube-nocookie.com/embed/"],
+.entry iframe[src*="youtube.com/embed/"] {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border: 0;
 }
 
 /* Blot supplies each Vimeo video's aspect ratio as inline bottom padding. */
