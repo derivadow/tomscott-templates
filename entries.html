@@ -23,7 +23,7 @@
                     <span class="visually-hidden">View the Seen collection. </span>
                     <picture>
                         {{#metadata.seencoverpreview}}<source type="image/webp" srcset="{{.}}">{{/metadata.seencoverpreview}}
-                        <img src="{{.}}" alt="{{metadata.seencoveralt}}" loading="lazy" decoding="async">
+                        <img src="{{.}}" alt="{{metadata.seencoveralt}}"{{#metadata.seencoverposition}} style="object-position: {{.}};"{{/metadata.seencoverposition}} loading="lazy" decoding="async">
                     </picture>
                 </a>
             </figure>

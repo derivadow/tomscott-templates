@@ -142,7 +142,7 @@ html.home-cover .home-photograph img {
   height: auto;
   aspect-ratio: 4 / 1;
   object-fit: cover;
-  object-position: 50% 24%;
+  object-position: center;
 }
 @media (max-width: 38rem) {
   html.home-cover .home-photograph img { aspect-ratio: 3 / 1; }
