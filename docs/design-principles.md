@@ -255,6 +255,8 @@ Images should support the writing. Captions use the established Nitti treatment 
 
 Informative images need concise descriptions in alt text, with captions and credits kept separate. Native Markdown uses `![Description](image.jpg "Caption and credit")`. Keep caption titles as plain text, without Markdown italics. Decorative images retain empty alt text.
 
+Seen presents each photograph at its full proportions with a plain Nitti caption aligned to its left edge. Images sit in two equal-width columns on wider screens and one column on phones. The homepage uses a shallow crop of a selected photograph as a link to the collection.
+
 The About portrait's manually authored `figcaption` deliberately has no `caption` class, allowing Blot to preserve it without adding another caption. Scoped CSS applies the established caption treatment.
 
 ### Sources and connections

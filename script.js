@@ -2,6 +2,11 @@
 
 // This script is embedded in the footer of every page
 
+// Blot adds a zoom action to large unlinked images. Seen displays each one in place.
+document.querySelectorAll('.seen-gallery img[data-action="zoom"]').forEach(function (image) {
+	image.removeAttribute("data-action");
+});
+
 // Move paragraph-level source links into the reading margin when space permits.
 // The authored link remains inline by default and is restored there at narrower widths.
 (function () {

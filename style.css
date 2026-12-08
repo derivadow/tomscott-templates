@@ -556,46 +556,49 @@ main>p a:hover {
 	text-transform: uppercase;
 }
 
-/* Seen uses the original framing of each photograph. */
+/* Keep the photographs in reading order, with each column following its own heights. */
 .seen-gallery {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	gap: 1.75rem 1rem;
+	--seen-gutter: 1.25rem;
+	--seen-row-gap: 1.75rem;
+	display: grid;
+	row-gap: var(--seen-row-gap);
 	margin-block: 2rem;
 }
 .seen-gallery > p {
+	min-width: 0;
 	margin: 0;
-	max-width: 100%;
-	width: min-content;
-}
-.seen-gallery a {
-	display: block;
-	margin: 0;
-	padding: 0;
+	break-inside: avoid;
 }
 .seen-gallery img {
 	display: block;
-	width: auto;
-	height: clamp(12rem, 22vw, 16rem);
-	max-width: none;
+	width: 100%;
+	height: auto;
 }
-.entry .seen-gallery .caption {
-	display: block;
+.seen-gallery img[data-action="zoom"] { cursor: auto; }
+.seen-gallery .caption {
 	width: auto;
-	margin: 0.45rem 0 0;
+	margin: 0.4rem 0 0;
+	padding: 0;
+}
+.seen-gallery .caption::before {
+	content: none;
+}
+@media screen and (min-width: 38.01rem) {
+	.seen-gallery { display: flow-root; }
+	.seen-gallery > p {
+		float: left;
+		clear: left;
+		width: calc((100% - var(--seen-gutter)) / 2);
+		margin-bottom: var(--seen-row-gap);
+	}
+	.seen-gallery > p:nth-child(even) {
+		float: right;
+		clear: right;
+	}
+	.seen-gallery > p:nth-last-child(-n+2) { margin-bottom: 0; }
 }
 @media screen and (min-width: 76rem) {
 	.seen-gallery { width: var(--page-frame-width); }
-}
-@media (max-width: 38rem) {
-	.seen-gallery { display: grid; }
-	.seen-gallery > p { width: 100%; }
-	.seen-gallery img {
-		width: 100%;
-		max-width: 100%;
-		height: auto;
-	}
 }
 
 /* Essay images */

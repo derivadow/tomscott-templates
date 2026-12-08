@@ -63,7 +63,8 @@ html.home-cover .home-narrative .narrative-prose .narrative-passage > p {
 }
 /* Keep the passage and its visually hidden title as one link and one
    rectangular focus target. The prose carries the reveal. */
-html.home-cover .home-narrative .narrative-summary-link {
+html.home-cover .home-narrative .narrative-summary-link,
+html.home-cover .home-photograph a {
   display: block;
   margin: 0;
   padding: 0;
@@ -78,7 +79,8 @@ html.home-cover .home-narrative .narrative-summary-link:focus-visible {
   color: inherit;
   background: none;
 }
-html.home-cover .home-narrative .narrative-summary-link:focus-visible {
+html.home-cover .home-narrative .narrative-summary-link:focus-visible,
+html.home-cover .home-photograph a:focus-visible {
   outline-color: var(--accent-dark-colour);
   outline-offset: 0.22rem;
 }
@@ -132,13 +134,18 @@ html.home-cover .home-narrative .narrative-passage:nth-of-type(n + 4):not(:last-
 /* Passage divs and the photograph figure share the sequence. Count only
    passages when stepping the type so the photograph can move independently. */
 html.home-cover .home-photograph {
-  width: min(100%, 34rem);
   margin: 1.65em 0;
 }
 html.home-cover .home-photograph img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+@media (max-width: 38rem) {
+  html.home-cover .home-photograph img { aspect-ratio: 3 / 1; }
 }
 /* Publication dates in both sections use the shared visually-hidden utility.
    Preserve their time elements without interrupting the reading rhythm. */

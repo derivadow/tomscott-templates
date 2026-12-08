@@ -19,10 +19,13 @@
             {{#all_entries}}{{#metadata.homepage05}}{{> homepage-passage}}{{/metadata.homepage05}}{{/all_entries}}
             {{#menu}}{{#metadata.seencover}}
             <figure class="home-photograph">
-                <picture>
-                    {{#metadata.seencoverpreview}}<source type="image/webp" srcset="{{.}}">{{/metadata.seencoverpreview}}
-                    <img src="{{.}}" alt="{{metadata.seencoveralt}}" width="{{metadata.seencoverwidth}}" height="{{metadata.seencoverheight}}" loading="lazy" decoding="async">
-                </picture>
+                <a href="/seen">
+                    <span class="visually-hidden">View the Seen collection. </span>
+                    <picture>
+                        {{#metadata.seencoverpreview}}<source type="image/webp" srcset="{{.}}">{{/metadata.seencoverpreview}}
+                        <img src="{{.}}" alt="{{metadata.seencoveralt}}" loading="lazy" decoding="async">
+                    </picture>
+                </a>
             </figure>
             {{/metadata.seencover}}{{/menu}}
             {{#all_entries}}{{#metadata.homepage06}}{{> homepage-passage}}{{/metadata.homepage06}}{{/all_entries}}
