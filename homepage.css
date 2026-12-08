@@ -84,22 +84,22 @@ html.home-cover .home-narrative .narrative-summary-link:focus-visible {
 }
 /* The opening style always follows the first rendered entry. Optional
    plain-text HomepageLead metadata marks its editorial opening phrase. */
-html.home-cover .home-narrative .narrative-passage:first-child:not(:last-child) {
+html.home-cover .home-narrative .narrative-passage:first-of-type:not(:last-child) {
   margin-bottom: calc(var(--lead-size) * 1);
 }
-html.home-cover .home-narrative .narrative-prose .narrative-passage:first-child > p {
+html.home-cover .home-narrative .narrative-prose .narrative-passage:first-of-type > p {
   font-size: var(--lead-size);
   line-height: 1.43;
   letter-spacing: -0.022em;
 }
-html.home-cover .home-narrative .narrative-prose .narrative-passage:first-child .lead-in {
+html.home-cover .home-narrative .narrative-prose .narrative-passage:first-of-type .lead-in {
   font-variant-caps: all-small-caps;
   font-weight: 600;
   letter-spacing: 0.035em;
 }
 /* Preserve the opening initial in the cover's yellow accent in every interaction
    state. Native initial-letter is preferred; float sizing is a fallback. */
-html.home-cover .home-narrative .narrative-prose .narrative-passage:first-child > p::first-letter {
+html.home-cover .home-narrative .narrative-prose .narrative-passage:first-of-type > p::first-letter {
   float: left;
   margin: 0.06em 0.06em 0 0;
   color: var(--accent-dark-colour);
@@ -114,20 +114,31 @@ html.home-cover .home-narrative .narrative-prose .narrative-passage:first-child 
 }
 /* Four quiet steps: opening, second, middle pair, then closing passages.
    Additional selections keep the closing size; a lone entry stays enlarged. */
-html.home-cover .home-narrative .narrative-prose .narrative-passage:nth-child(2) > p {
+html.home-cover .home-narrative .narrative-prose .narrative-passage:nth-of-type(2) > p {
   font-size: var(--second-size);
   line-height: 1.49;
   letter-spacing: -0.018em;
 }
-html.home-cover .home-narrative .narrative-prose .narrative-passage:nth-child(n + 5) > p {
+html.home-cover .home-narrative .narrative-prose .narrative-passage:nth-of-type(n + 5) > p {
   font-size: var(--closing-size);
   line-height: 1.6;
   letter-spacing: -0.005em;
 }
 /* Open the gaps before the smaller passages without adding trailing space
    after the final entry. */
-html.home-cover .home-narrative .narrative-passage:nth-child(n + 4):not(:last-child) {
+html.home-cover .home-narrative .narrative-passage:nth-of-type(n + 4):not(:last-child) {
   margin-bottom: calc(var(--narrative-gap) + 0.2rem);
+}
+/* Passage divs and the photograph figure share the sequence. Count only
+   passages when stepping the type so the photograph can move independently. */
+html.home-cover .home-photograph {
+  width: min(100%, 34rem);
+  margin: 1.65em 0;
+}
+html.home-cover .home-photograph img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 /* Publication dates in both sections use the shared visually-hidden utility.
    Preserve their time elements without interrupting the reading rhythm. */

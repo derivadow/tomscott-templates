@@ -556,6 +556,48 @@ main>p a:hover {
 	text-transform: uppercase;
 }
 
+/* Seen uses the original framing of each photograph. */
+.seen-gallery {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1.75rem 1rem;
+	margin-block: 2rem;
+}
+.seen-gallery > p {
+	margin: 0;
+	max-width: 100%;
+	width: min-content;
+}
+.seen-gallery a {
+	display: block;
+	margin: 0;
+	padding: 0;
+}
+.seen-gallery img {
+	display: block;
+	width: auto;
+	height: clamp(12rem, 22vw, 16rem);
+	max-width: none;
+}
+.entry .seen-gallery .caption {
+	display: block;
+	width: auto;
+	margin: 0.45rem 0 0;
+}
+@media screen and (min-width: 76rem) {
+	.seen-gallery { width: var(--page-frame-width); }
+}
+@media (max-width: 38rem) {
+	.seen-gallery { display: grid; }
+	.seen-gallery > p { width: 100%; }
+	.seen-gallery img {
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+	}
+}
+
 /* Essay images */
 
 .entry>p:has(img) {

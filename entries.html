@@ -17,6 +17,14 @@
             {{#all_entries}}{{#metadata.homepage03}}{{> homepage-passage}}{{/metadata.homepage03}}{{/all_entries}}
             {{#all_entries}}{{#metadata.homepage04}}{{> homepage-passage}}{{/metadata.homepage04}}{{/all_entries}}
             {{#all_entries}}{{#metadata.homepage05}}{{> homepage-passage}}{{/metadata.homepage05}}{{/all_entries}}
+            {{#menu}}{{#metadata.seencover}}
+            <figure class="home-photograph">
+                <picture>
+                    {{#metadata.seencoverpreview}}<source type="image/webp" srcset="{{.}}">{{/metadata.seencoverpreview}}
+                    <img src="{{.}}" alt="{{metadata.seencoveralt}}" width="{{metadata.seencoverwidth}}" height="{{metadata.seencoverheight}}" loading="lazy" decoding="async">
+                </picture>
+            </figure>
+            {{/metadata.seencover}}{{/menu}}
             {{#all_entries}}{{#metadata.homepage06}}{{> homepage-passage}}{{/metadata.homepage06}}{{/all_entries}}
             {{#all_entries}}{{#metadata.homepage07}}{{> homepage-passage}}{{/metadata.homepage07}}{{/all_entries}}
             {{#all_entries}}{{#metadata.homepage08}}{{> homepage-passage}}{{/metadata.homepage08}}{{/all_entries}}
