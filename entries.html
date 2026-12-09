@@ -19,8 +19,8 @@
             {{#all_entries}}{{#metadata.homepage05}}{{> homepage-passage}}{{/metadata.homepage05}}{{/all_entries}}
             {{#menu}}{{#metadata.seencover}}
             <figure class="home-photograph">
-                <a href="/seen">
-                    <span class="visually-hidden">View the Seen collection. </span>
+                <a href="/seeing">
+                    <span class="visually-hidden">View the Seeing collection. </span>
                     <picture>
                         {{#metadata.seencoverpreview}}<source type="image/webp" srcset="{{.}}">{{/metadata.seencoverpreview}}
                         <img src="{{.}}" alt="{{metadata.seencoveralt}}"{{#metadata.seencoverposition}} style="object-position: {{.}};"{{/metadata.seencoverposition}} loading="lazy" decoding="async">

@@ -247,7 +247,7 @@ Homepage passage and Latest links, and footer links on both covers, use the shar
 
 Buttons are for actions; links are for navigation. Do not style a link as a button simply to give it greater prominence. Do not introduce a button where selecting or following ordinary text would work.
 
-Navigation should remain short and stable. The masthead links home. Global navigation lives in the footer in two columns: Writing, Talking and About; Search, Colophon and RSS. Navigation links are capitalised, the author credit stays in sentence case and Search is a quiet, borderless field with an accessible hidden label and native Enter submission. The footer retains the query and displays it in capitals. Bluesky belongs on informational pages rather than in global navigation.
+Navigation should remain short and stable. The masthead links home. Global navigation lives in the footer in two columns: Writing, Talking, Seeing and About; Search, Colophon and RSS. Navigation links are capitalised, the author credit stays in sentence case and Search is a quiet, borderless field with an accessible hidden label and native Enter submission. The footer retains the query and displays it in capitals. Bluesky belongs on informational pages rather than in global navigation.
 
 The footer acts as a gently contrasting endpaper: deeper charcoal on the homepage and Colophon, warm-grey off-white on interior pages. Its background spans the viewport, while its contents retain the same shared frame. The decorative octopus appears beside the author credit as a shared printer’s mark.
 
@@ -255,7 +255,7 @@ Images should support the writing. Captions use the established Nitti treatment 
 
 Informative images need concise descriptions in alt text, with captions and credits kept separate. Native Markdown uses `![Description](image.jpg "Caption and credit")`. Keep caption titles as plain text, without Markdown italics. Decorative images retain empty alt text.
 
-Seen presents each photograph at its full proportions with a plain Nitti caption aligned to its left edge. Images sit in two equal-width columns on wider screens and one column on phones. The homepage uses a shallow crop of a selected photograph as a link to the collection.
+Seeing presents each photograph at its full proportions with a plain Nitti caption aligned to its left edge. Images sit in two equal-width columns on wider screens and one column on phones. The homepage uses a shallow crop of a selected photograph as a link to the collection.
 
 The About portrait's manually authored `figcaption` deliberately has no `caption` class, allowing Blot to preserve it without adding another caption. Scoped CSS applies the established caption treatment.
 

@@ -188,7 +188,7 @@ Known visual conventions include:
 - The masthead is styled as `TOMSCOTT.name`.
 - The shared masthead description is “Essays about culture, design, and technology”. It describes the whole site, appears beneath the name on all pages, and is supplied through the template configuration.
 - The masthead/logo links home; global navigation and search live in the footer, without a top jump link.
-- Footer columns are Writing, Talking and About; Search, Colophon and RSS. Bluesky is available on informational pages, not in global navigation. Navigation uses capitals; the credit stays in sentence case.
+- Footer columns are Writing, Talking, Seeing and About; Search, Colophon and RSS. Bluesky is available on informational pages, not in global navigation. Navigation uses capitals; the credit stays in sentence case.
 - The full-width footer uses deeper charcoal on the homepage and Colophon and warm off-white on interior pages, with contents aligned to the page frame. The decorative octopus printer's mark sits beside the footer credit. The Colophon also includes a larger illustration within the section explaining the mark.
 - Tungsten is used for prominent headings and masthead treatments.
 - Inter is used for body text.

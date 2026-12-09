@@ -2,7 +2,7 @@
 
 // This script is embedded in the footer of every page
 
-// Blot adds a zoom action to large unlinked images. Seen displays each one in place.
+// Blot adds a zoom action to large unlinked images. Seeing displays each one in place.
 document.querySelectorAll('.seen-gallery img[data-action="zoom"]').forEach(function (image) {
 	image.removeAttribute("data-action");
 });
