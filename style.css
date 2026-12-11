@@ -603,6 +603,27 @@ main>p a:hover {
 
 /* Essay images */
 
+@media screen {
+	/* The frame shares the masthead's available width around the reading column. */
+	.entry-frame:has(.post-tags-header a[href="/tagged/essay"]) {
+		container-type: inline-size;
+	}
+
+	.entry:has(.post-tags-header a[href="/tagged/essay"]) > h1 + p:has(img),
+	.entry:has(.post-tags-header a[href="/tagged/essay"]) > article > h1 + p:has(img) {
+		width: 100cqi;
+	}
+
+	.entry:has(.post-tags-header a[href="/tagged/essay"]) > h1 + p img,
+	.entry:has(.post-tags-header a[href="/tagged/essay"]) > article > h1 + p img {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		max-height: 50rem;
+		height: auto;
+	}
+}
+
 .entry>p:has(img) {
 	width: min(var(--site-width), calc(100vw - 2rem));
 	max-width: none;
