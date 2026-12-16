@@ -7,7 +7,7 @@ html.home-cover .home-narrative {
   --narrative-leading: 1.55;
   --narrative-weight: 400;
   --narrative-gap: 1.2em;
-  --intro-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  --intro-size: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
   padding-bottom: 0;
 }
 @media screen and (min-width: 76rem) {
@@ -22,10 +22,11 @@ html.home-cover .home-narrative {
 html.home-cover .home-narrative .narrative-intro {
   max-width: 36rem;
   margin: 0 0 clamp(0.875rem, 1.5vw, 1.125rem);
-  color: var(--text-colour);
+  color: var(--text-colour); /* Fallback if color-mix is unsupported. */
+  color: color-mix(in srgb, var(--text-colour) 78%, var(--page-bg-colour));
   font-family: var(--body-font);
   font-size: var(--intro-size);
-  font-weight: 450;
+  font-weight: 400;
   line-height: 1.4;
   letter-spacing: -0.005em;
 }
