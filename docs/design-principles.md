@@ -73,7 +73,7 @@ Essays should read as self-contained works with deliberate endings. Avoid generi
 
 The homepage is a curated introduction to the writing. It is a composition in its own right, not an index or a stream of recent posts. It brings together fragments of essays, notes, quotations and personal writing from across the archive. The sequence follows associations between ideas rather than chronology; the reader is free to discover the connections.
 
-The shared masthead describes the site as “Essays about culture, design, and technology”. A short introduction, “A few things I’ve been thinking about”, leads into a single column of passages. White space and changes in typographic scale provide rhythm. Titles and dates do not interrupt the reading: each passage is a link to the original article, with its title included in the accessible link name and its date preserved in a visually hidden time element.
+The shared masthead describes the site as “Essays about culture, design, and technology”. A short introduction, “A few things I’ve been thinking about”, leads into a single column of passages. White space, the editorial opening, a photograph and occasional quotations provide rhythm. Titles and dates do not interrupt the reading: each passage is a link to the original article, with its title included in the accessible link name and its date preserved in a visually hidden time element.
 
 A separate Latest list shows the five most recent published posts across all content types, with visible titles and visually hidden dates. The archive, tagged views, search and feed support more systematic discovery. The homepage and Colophon act as the publication's front and back covers, using a shared palette and page frame.
 
@@ -111,13 +111,15 @@ Mark a natural opening phrase with Pandoc span syntax, for example `[The article
 
 The initial uses native `initial-letter: 3.1` with a float fallback. Keep a consistent optical depth rather than introducing letter-specific or article-specific alignment rules. Opening punctuation belongs to the text and can hang beside the initial. Preserve legible source text where typographic features or optional enhancements are unsupported.
 
-The first homepage passage uses the same editorial vocabulary at the cover's enlarged reading scale, with a yellow Tungsten initial and an optional small-cap opening phrase.
+The first homepage prose passage uses the same editorial vocabulary at the cover's reading scale, with a yellow Tungsten initial and an optional small-cap opening phrase. All homepage passages share a consistent reading size, rather than stepping down with position.
 
 ### Block quotations
 
 Article block quotations keep the ordinary reading face, size, weight and colour. A rust-accent opening quotation mark sits in a modest left inset, with additional space above and below the block. The mark identifies quoted speech without turning it into a display pull quote or repeating the vertical-rule treatment used by archive connections and captions.
 
 Apply this treatment to direct-child blockquotes in the article body. Preserve semantic `blockquote` markup, authored punctuation, internal emphasis and attribution. Use one decorative opening mark per block, including passages with several paragraphs; nested quotations retain their existing indentation. The CSS supplies an empty alternative for the decorative mark in supporting browsers. Reading and quotation semantics must remain intact without CSS or JavaScript.
+
+On the homepage, explicitly marked `HomepageQuote: yes` metadata produces a semantic blockquote using the same reading face and size as its neighbouring passages. The decorative opening mark uses the cover's pale-yellow accent, while `HomepageAttribution:` supplies escaped attribution text. Keep quotation marks and HTML out of `Homepage:`, and preserve one article link, visually hidden article title and date.
 
 ### Colour and material
 
@@ -165,7 +167,7 @@ Scale, weight, spacing and position should establish hierarchy before borders, b
 
 Whitespace should separate ideas and page regions. Avoid filling space merely to make a page feel designed.
 
-The homepage uses a single prose column, four stepped reading sizes and modest paragraph spacing. The first passage receives the opening treatment; subsequent passages settle into a consistent reading scale. Latest is a distinct chronological postscript, with a small Nitti heading, a short rule and Tungsten titles.
+The homepage uses a single prose column and one responsive reading size for all passages, with modest paragraph spacing. The first prose passage receives the opening treatment; the photograph and occasional block quotations provide additional variation. Latest is a distinct chronological postscript, with a small Nitti heading, a short rule and Tungsten titles.
 
 ### Reuse patterns
 
@@ -189,8 +191,9 @@ The following roles connect semantic structure with visual treatment.
 | Site description | Shared header text supplied through template configuration | Small supporting text beneath the name | Describes the whole site on every page; it is not a homepage selection label. |
 | Homepage semantic title | `h1.visually-hidden` inside `.home-narrative` | Visually hidden but available to assistive technology | Identifies the homepage without inserting a visible title ahead of the selected writing. |
 | Homepage introduction | `.narrative-intro` embedding `Pages/Home.md` | Short supporting prose above the selection | Eases readers into the writing without adding a biography or a second page heading. |
-| Homepage narrative passage | `.narrative-passage > p` containing `.narrative-summary-link` | Inter at an enlarged reading scale; the first passage is larger and receives the Tungsten drop cap in the cover's yellow accent (`--accent-dark-colour`) | The primary homepage content and the single visible article link. |
-| Homepage lead-in | `.lead-in` from `HomepageLead:` in the first passage | Inter 600, all-small-caps, 0.035em tracking | Optional natural opening phrase, integrated into the first passage. |
+| Homepage narrative passage | `.narrative-passage > p` containing `.narrative-summary-link` | Inter at one responsive reading scale throughout; the first prose passage receives the Tungsten drop cap in the cover's yellow accent (`--accent-dark-colour`) | The primary homepage content and the single visible article link. |
+| Homepage lead-in | `.lead-in` from `HomepageLead:` in the first prose passage | Inter 600, all-small-caps, 0.035em tracking | Optional natural opening phrase, integrated into the first passage. |
+| Homepage quotation | `blockquote.narrative-quotation` from `HomepageQuote: yes` with `HomepageAttribution:` | Same Inter reading size as other passages, inset pale-yellow decorative opening mark and smaller attribution | A distinct quoted voice in the curated sequence, still one article link. |
 | Latest heading | `.homepage-latest > h2` | Nitti regular, 0.875rem | Introduces the chronological postscript. |
 | Latest article title | `.homepage-latest-item-title` | Tungsten regular at medium display scale | Single left-aligned list of the latest posts. |
 | Homepage article title | `.visually-hidden` inside `.narrative-summary-link` | No visible layout footprint; title-only fallback remains visible | Identifies the article in the same accessible link name, without creating a second focusable destination. |

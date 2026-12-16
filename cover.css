@@ -1,6 +1,6 @@
 /* Front and back covers share colour, site furniture, and link feedback.
    Reading size, measure, and rhythm stay in style.css; the homepage's
-   enlarged prose and stepped spacing stay exclusively in homepage.css. */
+   narrative reading size and spacing stay exclusively in homepage.css. */
 html:is(.home-cover, .colophon-cover) {
   --page-bg-colour: #3d4340;
   --text-colour: #F7F7F8;

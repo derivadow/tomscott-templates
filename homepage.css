@@ -1,15 +1,13 @@
 /* Homepage-only layout and typography. The shared front/back-cover palette,
-   navigation treatment, and footer printer's ink live in cover.css. All enlarged
-   prose, opening initials, and stepped spacing stay scoped to home-cover. */
+   navigation treatment, and footer printer's ink live in cover.css. Narrative
+   reading size, opening initials, and quotation styling stay scoped to home-cover. */
 html.home-cover .home-narrative {
-  --narrative-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+  --narrative-size: clamp(1.1875rem, 1.03rem + 0.5vw, 1.375rem);
+  --opening-gap: clamp(1.375rem, 1.08rem + 1.25vw, 1.875rem);
   --narrative-leading: 1.55;
   --narrative-weight: 400;
   --narrative-gap: 1.2em;
-  --lead-size: clamp(1.375rem, 1.08rem + 1.25vw, 1.875rem);
-  --second-size: clamp(1.28125rem, 1.04rem + 1.025vw, 1.6875rem);
   --intro-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
-  --closing-size: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
   padding-bottom: 0;
 }
 @media screen and (min-width: 76rem) {
@@ -61,8 +59,41 @@ html.home-cover .home-narrative .narrative-prose .narrative-passage > p {
   color: var(--text-colour);
   font: inherit;
 }
-/* Keep the passage and its visually hidden title as one link and one
-   rectangular focus target. The prose carries the reveal. */
+/* Quoted passages share the reading face and scale, using the article's
+   opening-mark vocabulary in the cover's accent ink. */
+html.home-cover .home-narrative .narrative-prose .narrative-quotation {
+  position: relative;
+  margin: 0;
+  padding-inline-start: 1.75rem;
+  color: var(--text-colour);
+  font: inherit;
+}
+html.home-cover .home-narrative .narrative-quotation::before {
+  content: "“";
+  content: "“" / "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  color: var(--accent-dark-colour);
+  font-family: var(--body-font);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+html.home-cover .home-narrative .narrative-quotation p {
+  margin: 0;
+  font: inherit;
+}
+html.home-cover .home-narrative .narrative-quote-attribution {
+  margin-top: 0.35em;
+  color: var(--muted-text-colour);
+  font-size: 0.8em;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+/* Keep the passage (including any attribution) and its visually hidden title
+   as one link and one rectangular focus target. The prose carries the reveal. */
 html.home-cover .home-narrative .narrative-summary-link,
 html.home-cover .home-photograph a {
   display: block;
@@ -87,12 +118,7 @@ html.home-cover .home-photograph a:focus-visible {
 /* The opening style always follows the first rendered entry. Optional
    plain-text HomepageLead metadata marks its editorial opening phrase. */
 html.home-cover .home-narrative .narrative-passage:first-of-type:not(:last-child) {
-  margin-bottom: calc(var(--lead-size) * 1);
-}
-html.home-cover .home-narrative .narrative-prose .narrative-passage:first-of-type > p {
-  font-size: var(--lead-size);
-  line-height: 1.43;
-  letter-spacing: -0.022em;
+  margin-bottom: var(--opening-gap);
 }
 html.home-cover .home-narrative .narrative-prose .narrative-passage:first-of-type .lead-in {
   font-variant-caps: all-small-caps;
@@ -114,25 +140,12 @@ html.home-cover .home-narrative .narrative-prose .narrative-passage:first-of-typ
   -webkit-initial-letter: 3.1;
   initial-letter: 3.1;
 }
-/* Four quiet steps: opening, second, middle pair, then closing passages.
-   Additional selections keep the closing size; a lone entry stays enlarged. */
-html.home-cover .home-narrative .narrative-prose .narrative-passage:nth-of-type(2) > p {
-  font-size: var(--second-size);
-  line-height: 1.49;
-  letter-spacing: -0.018em;
-}
-html.home-cover .home-narrative .narrative-prose .narrative-passage:nth-of-type(n + 5) > p {
-  font-size: var(--closing-size);
-  line-height: 1.6;
-  letter-spacing: -0.005em;
-}
-/* Open the gaps before the smaller passages without adding trailing space
-   after the final entry. */
+/* Preserve the slightly wider gaps after the fourth passage. */
 html.home-cover .home-narrative .narrative-passage:nth-of-type(n + 4):not(:last-child) {
   margin-bottom: calc(var(--narrative-gap) + 0.2rem);
 }
-/* Passage divs and the photograph figure share the sequence. Count only
-   passages when stepping the type so the photograph can move independently. */
+/* Passage divs and the photograph share the sequence; the photograph
+   can move without changing passage typography. */
 html.home-cover .home-photograph {
   margin: 1.65em 0;
 }
