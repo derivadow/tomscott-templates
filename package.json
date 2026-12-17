@@ -4,7 +4,11 @@
     "site_tagline": "Essays about culture, design, and technology",
     "page_size": 5,
     "tagged_page_size": 20,
-    "date_display": "D MMM YYYY"
+    "date_display": "D MMM YYYY",
+    "essay_description": "What can the Great Fire of London teach us about designing software? And what might a wax cylinder recorded in 1890 tell us about AI?",
+    "note_description": "Shorter pieces about things I’ve made, ideas I keep coming back to and the occasional quotation I’ve misremembered.",
+    "paper_description": "Papers and case studies I’ve written with colleagues about linked data at the BBC and opening up the UK’s museum and library collections.",
+    "life_description": "Some more personal writing about my family, travelling in Namibia and learning to do the work of a pancreas."
   },
   "views": {
     "pretty-feed.xsl": {
@@ -20,7 +24,7 @@
       "url": "/archives",
       "partials": {
         "title": "Tom Scott's writings - {{title}}",
-        "description": "A collection of imperfect notes, essays, and ideas growing slowly over time."
+        "description": "A selection of my writing since 2008. Quite a lot of it is about the internet, including the piece about seventeenth-century coffee houses."
       }
     },
     "AGENTS.md": {
@@ -41,7 +45,7 @@
     "entries.html": {
       "partials": {
         "title": "Tom Scott",
-        "description": "Essays about culture, design, and technology."
+        "description": "{{^pagination.previous}}I’m Tom Scott. I write about culture, design and technology, from the future of the BBC to the fingerprints on Wallace and Gromit.{{/pagination.previous}}{{#pagination.previous}}Older essays, notes, papers and personal writing by Tom Scott.{{/pagination.previous}}"
       }
     },
     "error.html": {
@@ -52,8 +56,8 @@
     },
     "tagged.html": {
       "partials": {
-        "title": "Writing tagged {{tag}} - {{title}}",
-        "description": "All writing tagged {{tag}} on {{title}}"
+        "title": "{{#tagged.is}}{{#essay}}Essays{{/essay}}{{^essay}}{{#note}}Notes{{/note}}{{^note}}{{#paper}}Papers{{/paper}}{{^paper}}{{#life}}Personal{{/life}}{{^life}}{{tag}}{{/life}}{{/paper}}{{/note}}{{/essay}}{{/tagged.is}} - {{title}}",
+        "description": "{{#tagged.is}}{{#essay}}{{essay_description}}{{/essay}}{{^essay}}{{#note}}{{note_description}}{{/note}}{{^note}}{{#paper}}{{paper_description}}{{/paper}}{{^paper}}{{#life}}{{life_description}}{{/life}}{{^life}}Writing by Tom Scott about {{tag}}.{{/life}}{{/paper}}{{/note}}{{/essay}}{{/tagged.is}}"
       }
     }
   }
