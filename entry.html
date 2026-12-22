@@ -5,6 +5,16 @@
     {{> header}}
 
     {{#entry}}
+    {{#tagged.compendium}}
+    <div class="compendium-layout">
+      <aside class="compendium-sidebar" aria-label="Compendium navigation">
+        <div class="compendium-desktop-nav">{{> compendium-nav}}</div>
+        <details class="compendium-mobile-nav">
+          <summary>Contents</summary>
+          {{> compendium-nav}}
+        </details>
+      </aside>
+    {{/tagged.compendium}}
     <div class="entry-frame">
 	<div class="entry" id="main-content" role="main" tabindex="-1">
 	
@@ -29,6 +39,18 @@
 	      {{/page}}
 	
 	      {{{html}}}
+      {{#metadata.compendiumindex}}
+      <nav class="compendium-landing-list" aria-label="Compendium entries">
+        <h2>Entries</h2>
+        <ol>
+        {{#all_entries}}
+          {{#tagged.compendium}}
+            {{^page}}<li><a href="{{{url}}}">{{title}}</a></li>{{/page}}
+          {{/tagged.compendium}}
+        {{/all_entries}}
+        </ol>
+      </nav>
+      {{/metadata.compendiumindex}}
 	      {{> entry-opening-script.html}}
 	
 	      {{#page}}{{#date}}
@@ -45,7 +67,9 @@
 	</div>
 
     </div>
+    {{#tagged.compendium}}</div>{{/tagged.compendium}}
 
+    {{^tagged.compendium}}
     {{#adjacent}}
 	
 	<br>{{/adjacent}}
@@ -60,7 +84,7 @@
     <small><a href="{{{url}}}">Previous post&nbsp;&rarr;</a></small>
     {{/previous}}
 	
-	<br>{{/entry}}
+	<br>{{/tagged.compendium}}{{/entry}}
 
     {{> footer}}
 </body>

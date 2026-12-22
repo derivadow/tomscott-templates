@@ -1,0 +1,20 @@
+<nav class="compendium-nav" aria-label="Compendium entries">
+  <a class="compendium-index-link" href="/compendium">Introduction</a>
+  <ol>
+  {{#all_entries}}
+    {{#tagged.compendium}}
+      {{^page}}<li><a href="{{{url}}}">{{title}}</a></li>{{/page}}
+    {{/tagged.compendium}}
+  {{/all_entries}}
+  </ol>
+</nav>
+<script>
+(function () {
+  var current = window.location.pathname.replace(/\/$/, "") || "/";
+  document.querySelectorAll(".compendium-nav a").forEach(function (link) {
+    if ((link.pathname.replace(/\/$/, "") || "/") === current) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+}());
+</script>
