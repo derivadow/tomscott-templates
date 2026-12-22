@@ -18,6 +18,19 @@
   text-transform: none;
 }
 
+/* Identify the collection on an entry without repeating the landing-page H1.
+   The sidebar keeps a smaller display treatment than article headings. */
+.compendium-section-heading {
+  margin: 0 0 1.25rem;
+  max-width: var(--citation-width);
+  color: var(--text-colour);
+  font-family: var(--display-font);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 0.005em;
+  text-transform: none;
+}
 .compendium-desktop-nav { display: none; }
 .compendium-mobile-nav { margin-bottom: 2.25rem; }
 .compendium-mobile-nav > summary {
