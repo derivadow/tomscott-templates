@@ -27,7 +27,8 @@
   font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
+  font-variant-caps: all-small-caps;
   text-transform: none;
 }
 .compendium-desktop-nav { display: none; }
