@@ -1,4 +1,23 @@
 /* Compendium: a reference section, not the chronological article stream. */
+/* The main stylesheet uses the presence of a visible tag to style post H1s.
+   Compendium entries intentionally omit that tag, so restore article typography
+   explicitly here rather than changing the shared article selector. */
+.compendium-layout .entry > h1,
+.compendium-layout .entry > article > h1 {
+  display: block;
+  margin: 0 0 0.35em;
+  padding: 0;
+  max-width: 10em;
+  color: var(--text-colour);
+  background: none;
+  font-family: var(--display-font);
+  font-size: clamp(3rem, 8vw, 5.25rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-transform: none;
+}
+
 .compendium-desktop-nav { display: none; }
 .compendium-mobile-nav { margin-bottom: 2.25rem; }
 .compendium-mobile-nav > summary {

@@ -47,11 +47,7 @@
       <nav class="compendium-landing-list" aria-label="Compendium entries">
         <h2>Entries</h2>
         <ol>
-        {{#all_entries}}
-          {{#entry.tagged.compendium}}
-            {{^page}}<li><a href="{{{url}}}">{{title}}</a></li>{{/page}}
-          {{/entry.tagged.compendium}}
-        {{/all_entries}}
+          {{> compendium-links}}
         </ol>
       </nav>
       {{/metadata.compendiumindex}}

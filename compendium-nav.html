@@ -1,11 +1,7 @@
 <nav class="compendium-nav" aria-label="Compendium entries">
   <a class="compendium-index-link" href="/compendium">Introduction</a>
   <ol>
-  {{#all_entries}}
-    {{#entry.tagged.compendium}}
-      {{^page}}<li><a href="{{{url}}}">{{title}}</a></li>{{/page}}
-    {{/entry.tagged.compendium}}
-  {{/all_entries}}
+    {{> compendium-links}}
   </ol>
 </nav>
 <script>
