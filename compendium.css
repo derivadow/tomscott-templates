@@ -18,17 +18,16 @@
   text-transform: none;
 }
 
-/* Identify the collection on an entry without repeating the landing-page H1.
-   The sidebar keeps a smaller display treatment than article headings. */
+/* Section identity belongs to the navigation furniture, not the display hierarchy. */
 .compendium-section-heading {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1rem;
   max-width: var(--citation-width);
   color: var(--text-colour);
-  font-family: var(--display-font);
-  font-size: 1.85rem;
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: 0.005em;
+  font-family: var(--mono-font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
   text-transform: none;
 }
 .compendium-desktop-nav { display: none; }
@@ -39,7 +38,11 @@
   cursor: pointer;
 }
 .compendium-mobile-nav .compendium-nav { margin-top: 0.85rem; }
+/* The Introduction and article links are children of the same visual index. */
 .compendium-nav {
+  margin-inline-start: 0;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 1px solid rgba(0, 0, 0, 0.12);
   font: 400 0.85rem / 1.55 var(--mono-font);
   letter-spacing: 0;
 }
