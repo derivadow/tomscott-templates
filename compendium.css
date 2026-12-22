@@ -27,7 +27,6 @@
 .compendium-nav a:hover, .compendium-landing-list a:hover,
 .compendium-nav a[aria-current="page"] { color: var(--accent-colour); }
 .compendium-nav a[aria-current="page"] { font-weight: 600; }
-.compendium-layout .post-tags-header { display: none; }
 .compendium-layout .post-header-meta { margin-bottom: 0.75rem; }
 .compendium-layout .entry-frame { min-width: 0; }
 .compendium-landing-list { margin-top: 2.5rem; }

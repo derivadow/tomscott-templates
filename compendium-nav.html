@@ -2,9 +2,9 @@
   <a class="compendium-index-link" href="/compendium">Introduction</a>
   <ol>
   {{#all_entries}}
-    {{#tagged.compendium}}
+    {{#entry.tagged.compendium}}
       {{^page}}<li><a href="{{{url}}}">{{title}}</a></li>{{/page}}
-    {{/tagged.compendium}}
+    {{/entry.tagged.compendium}}
   {{/all_entries}}
   </ol>
 </nav>

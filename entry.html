@@ -19,19 +19,23 @@
 	<div class="entry" id="main-content" role="main" tabindex="-1">
 	
 	      {{#page}}
+        {{^tagged.compendium}}
 		{{#tags.length}}
 		<div class="post-tags post-tags-header" aria-label="Post tags">{{#tags}}
 	        <a class="section-label post-tag" href="/tagged/{{slug}}">{{name}}</a>
 	        {{/tags}}</div>
 		{{/tags.length}}
+        {{/tagged.compendium}}
 	      {{/page}}
 	      {{^page}}
 		<div class="post-header-meta">
+          {{^tagged.compendium}}
 		  {{#tags.length}}
 		  <div class="post-tags post-tags-header" aria-label="Post tags">{{#tags}}
 		    <a class="section-label post-tag" href="/tagged/{{slug}}">{{name}}</a>
 		  {{/tags}}</div>
 		  {{/tags.length}}
+          {{/tagged.compendium}}
 		  {{#dateStamp}}
 		  <time class="post-date" datetime="{{#formatDate}}YYYY-MM-DD{{/formatDate}}">{{#formatDate}}D MMMM YYYY{{/formatDate}}</time>
 		  {{/dateStamp}}
@@ -44,9 +48,9 @@
         <h2>Entries</h2>
         <ol>
         {{#all_entries}}
-          {{#tagged.compendium}}
+          {{#entry.tagged.compendium}}
             {{^page}}<li><a href="{{{url}}}">{{title}}</a></li>{{/page}}
-          {{/tagged.compendium}}
+          {{/entry.tagged.compendium}}
         {{/all_entries}}
         </ol>
       </nav>
