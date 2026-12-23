@@ -5,38 +5,38 @@
     {{> header}}
 
     {{#entry}}
-    {{#tagged.compendium}}
-    <div class="compendium-layout">
-      <aside class="compendium-sidebar" aria-label="Compendium navigation">
-        <p class="compendium-section-heading">Compendium</p>
-        <div class="compendium-desktop-nav">{{> compendium-nav}}</div>
-        <details class="compendium-mobile-nav">
+    {{#tagged.deciding}}
+    <div class="deciding-layout">
+      <aside class="deciding-sidebar" aria-label="Deciding navigation">
+        <p class="deciding-section-heading">Deciding</p>
+        <div class="deciding-desktop-nav">{{> deciding-nav}}</div>
+        <details class="deciding-mobile-nav">
           <summary>Contents</summary>
-          {{> compendium-nav}}
+          {{> deciding-nav}}
         </details>
       </aside>
-    {{/tagged.compendium}}
+    {{/tagged.deciding}}
     <div class="entry-frame">
 	<div class="entry" id="main-content" role="main" tabindex="-1">
 	
 	      {{#page}}
-        {{^tagged.compendium}}
+        {{^tagged.deciding}}
 		{{#tags.length}}
 		<div class="post-tags post-tags-header" aria-label="Post tags">{{#tags}}
 	        <a class="section-label post-tag" href="/tagged/{{slug}}">{{name}}</a>
 	        {{/tags}}</div>
 		{{/tags.length}}
-        {{/tagged.compendium}}
+        {{/tagged.deciding}}
 	      {{/page}}
 	      {{^page}}
 		<div class="post-header-meta">
-          {{^tagged.compendium}}
+          {{^tagged.deciding}}
 		  {{#tags.length}}
 		  <div class="post-tags post-tags-header" aria-label="Post tags">{{#tags}}
 		    <a class="section-label post-tag" href="/tagged/{{slug}}">{{name}}</a>
 		  {{/tags}}</div>
 		  {{/tags.length}}
-          {{/tagged.compendium}}
+          {{/tagged.deciding}}
 		  {{#dateStamp}}
 		  <time class="post-date" datetime="{{#formatDate}}YYYY-MM-DD{{/formatDate}}">{{#formatDate}}D MMMM YYYY{{/formatDate}}</time>
 		  {{/dateStamp}}
@@ -44,14 +44,14 @@
 	      {{/page}}
 	
 	      {{{html}}}
-      {{#metadata.compendiumindex}}
-      <nav class="compendium-landing-list" aria-label="Compendium entries">
+      {{#metadata.decidingindex}}
+      <nav class="deciding-landing-list" aria-label="Deciding entries">
         <h2>Entries</h2>
         <ol>
-          {{> compendium-links}}
+          {{> deciding-links}}
         </ol>
       </nav>
-      {{/metadata.compendiumindex}}
+      {{/metadata.decidingindex}}
 	      {{> entry-opening-script.html}}
 	
 	      {{#page}}{{#date}}
@@ -68,9 +68,9 @@
 	</div>
 
     </div>
-    {{#tagged.compendium}}</div>{{/tagged.compendium}}
+    {{#tagged.deciding}}</div>{{/tagged.deciding}}
 
-    {{^tagged.compendium}}
+    {{^tagged.deciding}}
     {{#adjacent}}
 	
 	<br>{{/adjacent}}
@@ -85,7 +85,7 @@
     <small><a href="{{{url}}}">Previous post&nbsp;&rarr;</a></small>
     {{/previous}}
 	
-	<br>{{/tagged.compendium}}{{/entry}}
+	<br>{{/tagged.deciding}}{{/entry}}
 
     {{> footer}}
 </body>

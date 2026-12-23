@@ -1,13 +1,13 @@
-<nav class="compendium-nav" aria-label="Compendium entries">
-  <a class="compendium-index-link" href="/compendium">Introduction</a>
+<nav class="deciding-nav" aria-label="Deciding entries">
+  <a class="deciding-index-link" href="/deciding">Introduction</a>
   <ol>
-    {{> compendium-links}}
+    {{> deciding-links}}
   </ol>
 </nav>
 <script>
 (function () {
   var current = window.location.pathname.replace(/\/$/, "") || "/";
-  document.querySelectorAll(".compendium-nav a").forEach(function (link) {
+  document.querySelectorAll(".deciding-nav a").forEach(function (link) {
     if ((link.pathname.replace(/\/$/, "") || "/") === current) {
       link.setAttribute("aria-current", "page");
     }

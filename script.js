@@ -10,8 +10,8 @@ document.querySelectorAll('.seen-gallery img[data-action="zoom"]').forEach(funct
 // Move paragraph-level source links into the reading margin when space permits.
 // The authored link remains inline by default and is restored there at narrower widths.
 (function () {
-	// Compendium pages use the available right margin for reading, not citations.
-	if (document.querySelector(".compendium-layout")) return;
+	// Deciding pages use the available right margin for reading, not citations.
+	if (document.querySelector(".deciding-layout")) return;
 	// Match the paragraph-citation breakpoint in style.css.
 	var query = window.matchMedia("(min-width: 76rem)");
 

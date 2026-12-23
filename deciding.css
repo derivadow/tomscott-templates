@@ -1,9 +1,9 @@
-/* Compendium: a reference section, not the chronological article stream. */
+/* Deciding: a reference section, not the chronological article stream. */
 /* The main stylesheet uses the presence of a visible tag to style post H1s.
-   Compendium entries intentionally omit that tag, so restore article typography
+   Deciding entries intentionally omit that tag, so restore article typography
    explicitly here rather than changing the shared article selector. */
-.compendium-layout .entry > h1,
-.compendium-layout .entry > article > h1 {
+.deciding-layout .entry > h1,
+.deciding-layout .entry > article > h1 {
   display: block;
   margin: 0 0 0.35em;
   padding: 0;
@@ -19,7 +19,7 @@
 }
 
 /* Section identity belongs to the navigation furniture, not the display hierarchy. */
-.compendium-section-heading {
+.deciding-section-heading {
   margin: 0 0 1rem;
   max-width: var(--citation-width);
   color: var(--text-colour);
@@ -31,67 +31,67 @@
   font-variant-caps: all-small-caps;
   text-transform: none;
 }
-.compendium-desktop-nav { display: none; }
-.compendium-mobile-nav { margin-bottom: 2.25rem; }
-.compendium-mobile-nav > summary {
+.deciding-desktop-nav { display: none; }
+.deciding-mobile-nav { margin-bottom: 2.25rem; }
+.deciding-mobile-nav > summary {
   color: var(--accent-dark-colour);
   font: 400 0.85rem / 1.4 var(--mono-font);
   cursor: pointer;
 }
-.compendium-mobile-nav .compendium-nav { margin-top: 0.85rem; }
+.deciding-mobile-nav .deciding-nav { margin-top: 0.85rem; }
 /* The Introduction and article links are children of the same visual index. */
-.compendium-nav {
+.deciding-nav {
   margin-inline-start: 0;
   padding-inline-start: 0.9rem;
   border-inline-start: 1px solid rgba(0, 0, 0, 0.12);
   font: 400 0.85rem / 1.55 var(--mono-font);
   letter-spacing: 0;
 }
-.compendium-nav ol, .compendium-landing-list ol {
+.deciding-nav ol, .deciding-landing-list ol {
   margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
 }
-.compendium-nav li { margin: 0 0 0.75rem; padding: 0; }
-.compendium-nav a, .compendium-landing-list a {
+.deciding-nav li { margin: 0 0 0.75rem; padding: 0; }
+.deciding-nav a, .deciding-landing-list a {
   display: inline-block;
   margin: 0;
   padding: 0;
   color: var(--muted-text-colour);
   text-decoration: none;
 }
-.compendium-nav a:hover, .compendium-landing-list a:hover,
-.compendium-nav a[aria-current="page"] { color: var(--accent-colour); }
-.compendium-nav a[aria-current="page"] { font-weight: 600; }
-.compendium-layout .post-header-meta { margin-bottom: 0.75rem; }
-.compendium-layout .entry-frame { min-width: 0; }
-.compendium-landing-list { margin-top: 2.5rem; }
-.compendium-landing-list h2 {
+.deciding-nav a:hover, .deciding-landing-list a:hover,
+.deciding-nav a[aria-current="page"] { color: var(--accent-colour); }
+.deciding-nav a[aria-current="page"] { font-weight: 600; }
+.deciding-layout .post-header-meta { margin-bottom: 0.75rem; }
+.deciding-layout .entry-frame { min-width: 0; }
+.deciding-landing-list { margin-top: 2.5rem; }
+.deciding-landing-list h2 {
   font: 400 0.85rem / 1.4 var(--mono-font);
   color: var(--muted-text-colour);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.compendium-landing-list li { margin-bottom: 0.75rem; }
-.compendium-landing-list a { color: var(--text-colour); }
+.deciding-landing-list li { margin-bottom: 0.75rem; }
+.deciding-landing-list a { color: var(--text-colour); }
 @media screen and (min-width: 76rem) {
-  .compendium-layout {
+  .deciding-layout {
     display: grid;
     grid-template-columns: var(--citation-width) minmax(0, 1fr);
     column-gap: var(--citation-gap);
     align-items: start;
   }
-  .compendium-desktop-nav { display: block; position: sticky; top: 1.5rem; }
-  .compendium-mobile-nav { display: none; }
-  .compendium-landing-list { display: none; }
+  .deciding-desktop-nav { display: block; position: sticky; top: 1.5rem; }
+  .deciding-mobile-nav { display: none; }
+  .deciding-landing-list { display: none; }
 }
 @media screen and (max-width: 75.999rem) {
-  .compendium-layout:has(.compendium-landing-list) .compendium-mobile-nav {
+  .deciding-layout:has(.deciding-landing-list) .deciding-mobile-nav {
     display: none;
   }
 }
 @media print {
-  .compendium-sidebar { display: none; }
-  .compendium-landing-list { display: block; }
-  .compendium-layout { display: block; }
+  .deciding-sidebar { display: none; }
+  .deciding-landing-list { display: block; }
+  .deciding-layout { display: block; }
 }
