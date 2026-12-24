@@ -19,6 +19,15 @@ html:is(.home-cover, .colophon-cover) .site-header {
   border-bottom-color: rgba(255, 233, 126, 0.30);
 }
 
+/* On the covers, section links should read as subdued editorial metadata
+   rather than inheriting the yellow reserved for interactive emphasis. */
+html:is(.home-cover, .colophon-cover) .site-section-nav {
+  color: color-mix(in srgb, var(--masthead-text-colour) 75%, transparent);
+}
+html:is(.home-cover, .colophon-cover) .site-section-nav a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--accent-dark-colour);
+}
+
 /* Text-fill reveal inspired by CodeFronts' CSS Text Color Reveal demo.
    https://codefronts.com/motion/css-text-hover-effects/css-text-color-reveal-background-clip/
    Homepage passages and notes share this reveal with both covers’ navigation.
