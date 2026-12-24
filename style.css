@@ -192,6 +192,47 @@ a:focus-visible {
 
 /* Header */
 
+/* A section index below the existing masthead rule, set as editorial metadata. */
+.site-section-nav {
+  margin: 0 0 clamp(2rem, 3.5vw, 2.5rem);
+  color: var(--muted-text-colour);
+  font: 400 0.85rem / 1.5 var(--mono-font);
+  letter-spacing: 0;
+}
+.site-section-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-section-nav li {
+  margin: 0;
+  padding: 0;
+}
+.site-section-nav a {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  text-decoration: none;
+}
+.site-section-nav a:hover,
+.site-section-nav a:focus-visible,
+.site-section-nav a[aria-current] {
+  color: var(--accent-colour);
+  background: none;
+}
+@media print {
+  .site-section-nav { display: none; }
+}
+
+
+
 .site-header {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -201,7 +242,7 @@ a:focus-visible {
 	gap: 0.65rem;
 	justify-items: start;
 	align-items: start;
-	margin: 0 0 clamp(2.15rem, 4vw, 2.75rem);
+	margin: 0 0 0.75rem;
 	padding: 0 0 1.25rem;
 	border-bottom: 1px solid rgba(227, 106, 41, 0.35);
 }

@@ -2,6 +2,30 @@
 
 // This script is embedded in the footer of every page
 
+// Highlight the current publication section when it can be identified.
+// Navigation remains ordinary links when JavaScript is unavailable.
+(function () {
+  var nav = document.querySelector(".site-section-nav");
+  if (!nav) return;
+
+  var path = window.location.pathname.replace(/\/$/, "") || "/";
+  var section = null;
+  if (document.querySelector(".deciding-layout") || path === "/deciding" || path.startsWith("/deciding/")) {
+    section = "/deciding";
+  } else if (path === "/talking") {
+    section = "/talking";
+  } else if (path === "/seeing") {
+    section = "/seeing";
+  } else if (path === "/writing" || path === "/archives" || path.startsWith("/archives/") ||
+             /^\/(?:19|20)\d{2}\/\d{1,2}\/\d{1,2}\//.test(path)) {
+    section = "/archives";
+  }
+
+  if (!section) return;
+  var link = nav.querySelector('a[href="' + section + '"]');
+  if (link) link.setAttribute("aria-current", path === section ? "page" : "location");
+}());
+
 // Blot adds a zoom action to large unlinked images. Seeing displays each one in place.
 document.querySelectorAll('.seen-gallery img[data-action="zoom"]').forEach(function (image) {
 	image.removeAttribute("data-action");
