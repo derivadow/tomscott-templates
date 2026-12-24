@@ -23,6 +23,8 @@
 			  {{#archives}}
 			    {{#months}}
 			      {{#entries}}
+			{{! Deciding has its own curated collection, separate from the Writing archive. }}
+			{{^tagged.deciding}}
 			<article class="archive-entry-wrap">
 				<div class="archive-entry-meta">{{#date}}
 				      <span class="archive-entry-date">{{date}}</span>
@@ -43,6 +45,7 @@
 				<p class="archive-entry-summary">{{summary}}</p>
 				  {{/summary}}
 			</article>
+			{{/tagged.deciding}}
 			
 			      {{/entries}}
 			    {{/months}}
