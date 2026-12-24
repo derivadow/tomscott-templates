@@ -192,9 +192,11 @@ a:focus-visible {
 
 /* Header */
 
-/* A section index below the existing masthead rule, set as editorial metadata. */
+/* The section index is masthead metadata, not a separate navigation strip.
+   It occupies the established marginal column on wide layouts. */
 .site-section-nav {
-  margin: 0 0 clamp(2rem, 3.5vw, 2.5rem);
+  grid-area: sections;
+  margin: 0.25rem 0 0;
   color: var(--muted-text-colour);
   font: 400 0.85rem / 1.5 var(--mono-font);
   letter-spacing: 0;
@@ -203,8 +205,8 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 1.25rem;
-  row-gap: 0.4rem;
+  column-gap: clamp(0.75rem, 2vw, 1.25rem);
+  row-gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -227,24 +229,38 @@ a:focus-visible {
   color: var(--accent-colour);
   background: none;
 }
-@media print {
-  .site-section-nav { display: none; }
-}
-
-
 
 .site-header {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas:
 		"identity"
-		"description";
+		"description"
+		"sections";
 	gap: 0.65rem;
 	justify-items: start;
 	align-items: start;
-	margin: 0 0 0.75rem;
+	margin: 0 0 clamp(2.15rem, 4vw, 2.75rem);
 	padding: 0 0 1.25rem;
 	border-bottom: 1px solid rgba(227, 106, 41, 0.35);
+}
+@media screen and (min-width: 76rem) {
+  .site-header {
+    grid-template-columns: minmax(0, var(--text-width)) var(--citation-width);
+    grid-template-areas:
+      "identity sections"
+      "description sections";
+    column-gap: var(--citation-gap);
+  }
+  .site-section-nav { margin-top: 0.1rem; }
+  .site-section-nav ul {
+    display: grid;
+    row-gap: 0.22rem;
+    justify-items: start;
+  }
+}
+@media print {
+  .site-section-nav { display: none; }
 }
 
 .site-logo,
